@@ -1,0 +1,7 @@
+node_modules
+dist
+.env
+.env.*
+wms
+.taste-skill
+supabase

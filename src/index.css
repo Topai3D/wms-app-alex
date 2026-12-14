@@ -1,0 +1,54 @@
+@import "tailwindcss";
+/* company colours from the logo: blue #0480C6 (brand-500), charcoal #53585C; brand-600 is the darker button blue that keeps white text at AA contrast */
+@theme {
+  --color-brand-50: #eff7fc; --color-brand-100: #dbeefa; --color-brand-200: #b9ddf4; --color-brand-300: #86c4ea; --color-brand-400: #43a3dc;
+  --color-brand-500: #0480c6; --color-brand-600: #0473b3; --color-brand-700: #055e93; --color-brand-800: #094f79; --color-brand-900: #0d4264; --color-brand-950: #092a42;
+  --color-ink: #53585c;
+  --color-surface: #ffffff; /* card / panel background; use instead of bg-white so it follows the theme */
+}
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* colours drawn in SVG (chart, warehouse map); light values here, dark ones below */
+:root {
+  --chart-ink: #0f172a; --chart-muted: #475569; --chart-grid: #e5e7eb; --chart-base: #cbd5e1; --chart-cursor: #94a3b8;
+  --map-0: #f8fafc; --map-1: #dbeafe; --map-2: #93c5fd; --map-3: #3b82f6; --map-ink-0: #475569; --map-ink-1: #1e3a8a; --map-ink-2: #1e3a8a; --map-ink-3: #ffffff;
+  --map-grid: #e2e8f0; --map-stroke: #94a3b8; --map-sel: #0f172a;
+}
+
+/* dark theme: html.dark (set from Settings → Izgled, see lib/theme.ts). Pages keep their light-theme classes;
+   the neutral scale, the surface and the pale tints are swapped here, so every page follows without dark: classes.
+   Screen only: printed reports and documents stay light. */
+@media screen {
+  :root.dark {
+    color-scheme: dark;
+    --color-surface: #131c2e;
+    --color-slate-50: #0b1220; --color-slate-100: #1b2537; --color-slate-200: #2a3548; --color-slate-300: #3b475c; --color-slate-400: #7c889c;
+    --color-slate-500: #97a3b6; --color-slate-600: #aeb8c8; --color-slate-700: #cbd5e1; --color-slate-800: #e2e8f0; --color-slate-900: #f1f5f9; --color-slate-950: #f8fafc;
+    /* pale backgrounds become deep tints, dark text on them becomes light */
+    --color-brand-50: #0c2236; --color-brand-100: #0f2c46; --color-brand-900: #b9ddf4;
+    --color-red-50: #2a1416; --color-red-100: #3b1a1d; --color-red-200: #5c2328; --color-red-700: #fca5a5; --color-red-800: #fecaca;
+    --color-amber-50: #2a2010; --color-amber-100: #3a2b10; --color-amber-700: #fcd34d; --color-amber-800: #fde68a; --color-amber-900: #fef3c7;
+    --color-green-100: #12301f; --color-green-700: #86efac; --color-green-800: #bbf7d0;
+    --color-blue-100: #132a4a; --color-blue-800: #bfdbfe; --color-indigo-100: #1e2250; --color-indigo-800: #c7d2fe;
+    --color-teal-100: #0f2f2e; --color-teal-800: #99f6e4; --color-purple-100: #2a1a45; --color-purple-800: #e9d5ff;
+    --chart-ink: #f1f5f9; --chart-muted: #aeb8c8; --chart-grid: #243044; --chart-base: #3b475c; --chart-cursor: #7c889c;
+    --map-0: #0f1828; --map-1: #12355c; --map-2: #1d5d9e; --map-3: #3b82f6; --map-ink-0: #97a3b6; --map-ink-1: #dbeafe; --map-ink-2: #ffffff; --map-ink-3: #ffffff;
+    --map-grid: #1f2a3d; --map-stroke: #4b5870; --map-sel: #f1f5f9;
+  }
+}
+html { font-size: 18px; } /* all Tailwind sizes scale from this */
+body { @apply bg-slate-50 text-slate-900 antialiased; font-family: 'Poppins', ui-sans-serif, system-ui, sans-serif; }
+
+/* shared look: brand-blue accent, large rounded cards, soft shadows */
+@utility card { @apply rounded-3xl bg-surface shadow-[0_8px_30px_rgba(15,23,42,0.06)] ring-1 ring-slate-100; }
+@utility btn { @apply inline-flex items-center justify-center gap-1.5 rounded-2xl px-5 py-2.5 font-medium transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-900 disabled:cursor-not-allowed disabled:opacity-50; }
+@utility btn-primary { @apply btn bg-brand-600 text-white shadow-[0_8px_20px_rgba(4,128,198,0.3)] hover:bg-brand-700; }
+@utility btn-secondary { @apply btn bg-surface ring-2 ring-slate-200 ring-inset hover:bg-slate-50 hover:ring-slate-300; }
+@utility btn-dark { @apply btn bg-slate-900 text-surface hover:bg-slate-800; }
+@utility btn-danger { @apply btn bg-red-600 text-white hover:bg-red-500; }
+@utility btn-danger-soft { @apply btn bg-red-50 text-red-700 hover:bg-red-100; }
+@utility btn-success { @apply btn bg-emerald-600 text-white hover:bg-emerald-500; }
+@utility field { @apply rounded-2xl border-0 bg-slate-100 px-4 py-2.5 text-slate-900 placeholder:text-slate-400 focus:bg-surface focus:ring-2 focus:ring-brand-500 focus:outline-none disabled:opacity-60; }
+@utility field-sm { @apply rounded-xl border-0 bg-slate-100 px-2.5 py-1.5 text-slate-900 focus:bg-surface focus:ring-2 focus:ring-brand-500 focus:outline-none disabled:opacity-60; }
+@utility link { @apply font-medium text-brand-600 underline decoration-brand-300 underline-offset-4 hover:decoration-brand-600 dark:text-brand-300 dark:decoration-brand-700; }
+@utility empty-card { @apply card p-8 text-center text-slate-500; }

@@ -1,0 +1,17 @@
+# dependencies and build output
+node_modules
+dist
+
+# secrets: never commit
+.env
+.env.*
+!.env.example
+
+# old nested copy of the project and third-party agent skill files
+/wms/
+.taste-skill
+
+# misc
+*.bak
+*.log
+.DS_Store
